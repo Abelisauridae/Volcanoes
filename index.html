@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Volcanoes of Earth Atlas</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./data/volcanoes-of-earth-atlas.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Planetary Atlas</p>
+          <h1>Volcanoes of Earth</h1>
+          <p class="hero-summary" id="hero-summary"></p>
+          <div class="hero-note" id="hero-note"></div>
+        </div>
+        <div class="hero-stats" id="hero-stats"></div>
+      </header>
+
+      <section class="controls-panel">
+        <label class="field field-search">
+          <span>Search volcanoes</span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Try Etna, caldera, Indonesia, or subduction"
+          />
+        </label>
+
+        <label class="field">
+          <span>Browse By</span>
+          <select id="browse-select"></select>
+        </label>
+
+        <label class="field">
+          <span>Facet</span>
+          <select id="facet-select"></select>
+        </label>
+
+        <label class="field">
+          <span>Sort</span>
+          <select id="sort-select"></select>
+        </label>
+
+        <button class="ghost-button" id="rotate-button" type="button">
+          Pause rotation
+        </button>
+
+        <button class="ghost-button" id="reset-button" type="button">
+          Reset
+        </button>
+      </section>
+
+      <main class="atlas-layout">
+        <aside class="browse-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-label">Facet Atlas</p>
+              <h2 id="browse-heading">Browse lens</h2>
+            </div>
+          </div>
+          <p class="panel-caption" id="browse-caption"></p>
+          <div class="facet-list" id="facet-list"></div>
+          <div class="atlas-note-card" id="atlas-note-card"></div>
+        </aside>
+
+        <section class="results-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-label">Earth View</p>
+              <h2 id="results-heading">Loading volcano atlas</h2>
+            </div>
+            <p class="panel-caption" id="results-caption"></p>
+          </div>
+
+          <section class="globe-panel">
+            <div class="panel-heading panel-heading-tight">
+              <div>
+                <p class="panel-label">3D Earth</p>
+                <h2 id="globe-heading">Interactive globe</h2>
+              </div>
+              <div class="globe-toolbar">
+                <button class="ghost-button" id="focus-button" type="button">
+                  Focus selection
+                </button>
+                <button class="ghost-button" id="zoom-reset-button" type="button">
+                  Reset camera
+                </button>
+              </div>
+            </div>
+            <p class="panel-caption" id="globe-caption"></p>
+            <div class="globe-stage" id="globe-stage">
+              <canvas
+                id="globe-canvas"
+                width="1200"
+                height="760"
+                aria-label="Interactive three-dimensional globe showing volcanoes"
+              ></canvas>
+              <div class="globe-hud">
+                <span>Drag to rotate</span>
+                <span>Scroll to zoom</span>
+                <span>Click a volcano to spotlight it</span>
+              </div>
+            </div>
+            <div class="legend-row" id="legend-row"></div>
+          </section>
+
+          <section class="map-panel">
+            <div class="panel-heading panel-heading-tight">
+              <div>
+                <p class="panel-label">Whole Earth</p>
+                <h2>Flat reference map</h2>
+              </div>
+              <p class="panel-caption">
+                Every volcano stays visible here while the globe gives you rotational context.
+              </p>
+            </div>
+            <div class="map-stage" id="map-stage">
+              <canvas
+                id="map-canvas"
+                width="1200"
+                height="320"
+                aria-label="Flat world map showing all volcanoes"
+              ></canvas>
+            </div>
+          </section>
+
+          <section class="results-list-panel">
+            <div class="panel-heading panel-heading-tight">
+              <div>
+                <p class="panel-label">Catalog</p>
+                <h2 id="list-heading">Volcano list</h2>
+              </div>
+              <p class="panel-caption" id="list-caption"></p>
+            </div>
+            <div class="results-grid" id="results-grid"></div>
+          </section>
+        </section>
+
+        <aside class="detail-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-label">Spotlight</p>
+              <h2 id="detail-heading">Choose a volcano</h2>
+            </div>
+          </div>
+          <div class="detail-content" id="detail-content"></div>
+        </aside>
+      </main>
+
+      <footer class="sources-panel" id="sources-panel"></footer>
+    </div>
+  </body>
+</html>
